@@ -1,0 +1,250 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Poppins', sans-serif;
+overflow: hidden;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #f7dbe2;
+position: relative;
+}
+/* =========================
+ FLOATING BLOBS
+========================= */
+.blob {
+position: absolute;
+border-radius: 50%;
+filter: blur(60px);
+opacity: 0.45;
+animation: floatBlob 10s ease-in-out infinite;
+}
+.blob-1 {
+width: 260px;
+height: 260px;
+background: #ff8fb2;
+top: -80px;
+left: -50px;
+}
+.blob-2 {
+width: 240px;
+height: 240px;
+background: #ffc4d6;
+bottom: -70px;
+right: -40px;
+
+animation-delay: 2s;
+}
+.blob-3 {
+width: 180px;
+height: 180px;
+background: #ff7aa8;
+top: 60%;
+left: 10%;
+animation-delay: 4s;
+}
+@keyframes floatBlob {
+0%, 100% {
+transform: translateY(0px) translateX(0px);
+}
+50% {
+transform: translateY(-30px) translateX(20px);
+}
+}
+/* =========================
+ MAIN CONTAINER
+========================= */
+.container {
+position: relative;
+width: 100%;
+max-width: 700px;
+text-align: center;
+z-index: 10;
+animation: fadeUp 1s ease;
+}
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(40px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+/* =========================
+ IMAGE
+========================= */
+
+.image-wrapper {
+margin-bottom: 25px;
+}
+.cute-image {
+width: 220px;
+border-radius: 24px;
+box-shadow:
+0 15px 35px rgba(0,0,0,0.12),
+0 0 30px rgba(255,255,255,0.3);
+animation: floatImage 3s ease-in-out infinite;
+}
+@keyframes floatImage {
+0%, 100% {
+transform: translateY(0px);
+}
+50% {
+transform: translateY(-12px);
+}
+}
+/* =========================
+ TITLE
+========================= */
+.title {
+font-size: 4rem;
+font-weight: 700;
+color: #241313;
+margin-bottom: 40px;
+letter-spacing: -2px;
+text-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+/* =========================
+ BUTTONS
+========================= */
+.buttons {
+position: relative;
+height: 200px;
+}
+.btn {
+position: absolute;
+border: none;
+
+outline: none;
+cursor: pointer;
+padding: 16px 34px;
+border-radius: 999px;
+font-size: 1rem;
+font-weight: 600;
+color: white;
+transition: all 0.25s ease;
+user-select: none;
+background: linear-gradient(
+135deg,
+#ff5c93,
+#ff78a6
+);
+box-shadow:
+0 10px 25px rgba(255, 92, 147, 0.35),
+inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn:hover {
+transform: scale(1.08);
+}
+.btn:active {
+transform: scale(0.96);
+}
+.yes-btn {
+left: 40%;
+top: 50px;
+}
+.no-btn {
+left: 56%;
+top: 50px;
+}
+/* =========================
+ RESULT
+========================= */
+.result {
+margin-top: 20px;
+animation: popIn 0.8s ease;
+}
+.result h2 {
+font-size: 2.4rem;
+
+color: #ff4d88;
+margin-bottom: 12px;
+}
+.result p {
+font-size: 1.1rem;
+color: #333;
+}
+.hidden {
+display: none;
+}
+@keyframes popIn {
+0% {
+opacity: 0;
+transform: scale(0.6);
+}
+100% {
+opacity: 1;
+transform: scale(1);
+}
+}
+/* =========================
+ PARTICLES
+========================= */
+.particles {
+position: absolute;
+inset: 0;
+overflow: hidden;
+pointer-events: none;
+}
+.particle {
+position: absolute;
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: rgba(255,255,255,0.7);
+animation: rise linear forwards;
+}
+@keyframes rise {
+from {
+transform: translateY(0) scale(1);
+opacity: 1;
+}
+
+to {
+transform: translateY(-120vh) scale(0);
+opacity: 0;
+}
+}
+/* =========================
+ RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+.title {
+font-size: 2.6rem;
+padding: 0 20px;
+}
+.cute-image {
+width: 180px;
+}
+.buttons {
+height: 240px;
+}
+.yes-btn {
+left: 28%;
+}
+.no-btn {
+left: 55%;
+}
+}
+@media (max-width: 480px) {
+.title {
+font-size: 2.2rem;
+}
+.btn {
+padding: 14px 26px;
+font-size: 0.95rem;
+}
+.yes-btn {
+left: 22%;
+}
+
+.no-btn {
+left: 55%;
+}
+}
